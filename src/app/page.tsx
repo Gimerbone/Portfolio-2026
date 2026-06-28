@@ -1,6 +1,7 @@
 /* eslint-disable react/jsx-no-comment-textnodes */
 import Image from "next/image";
 import ScrollReveal from "./scroll-reveal";
+import ProjectImage from "./ProjectImage";
 
 const cxrTags = [
   "Python", "GCP Translation", "GCS", "PyTorch",
@@ -146,7 +147,7 @@ const timeline = [
     when: "Feb 2026 — Present",
     role: "Freelance Full-stack Engineer",
     org: "Client & team projects",
-    note: "Paid systems work in Go + React and Laravel — owning architecture, leading teams, and consulting with clients.",
+    note: "Paid systems work in Laravel + React — owning architecture, leading teams, and consulting with clients.",
   },
   {
     when: "Jan 2026 — Jun 2026",
@@ -523,7 +524,7 @@ export default function Home() {
               </p>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 7, maxWidth: 230 }}>
-              {["PyTorch", "Physics-informed ML", "CFD"].map((t) => (
+              {["PyTorch", "PINN", "CFD", "PDE Solving", "Physics Skill"].map((t) => (
                 <span key={t} style={{ fontFamily: mono, fontSize: 11, color: "#c9b89a", border: "1px solid rgba(239,230,213,0.14)", padding: "4px 9px", borderRadius: 6 }}>
                   {t}
                 </span>
@@ -576,28 +577,12 @@ export default function Home() {
                   <ProjectLink href={p.source} label="Source" icon={<GithubIcon />} variant="outline" />
                 </div>
               </div>
-              <div
-                className={`project-shot${p.image ? " has-image" : ""}`}
-                style={{
-                  position: "relative",
-                  background: "repeating-linear-gradient(135deg,#ece2cf,#ece2cf 11px,#f1e9d8 11px,#f1e9d8 22px)",
-                  borderLeft: "1px solid rgba(38,32,26,0.08)", display: "grid", placeItems: "center", minHeight: 230,
-                }}
-              >
-                {p.image ? (
-                  <Image
-                    src={p.image}
-                    alt={`${p.name} — ${p.shot}`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 460px"
-                    style={{ objectFit: "cover" }}
-                  />
-                ) : (
-                  <span style={{ fontFamily: mono, fontSize: 11, color: "#8a7f6e", background: "rgba(251,247,239,0.85)", padding: "7px 12px", borderRadius: 7 }}>
-                    [ {p.shot} ]
-                  </span>
-                )}
-              </div>
+              <ProjectImage
+                src={p.image}
+                alt={`${p.name} — ${p.shot}`}
+                shot={p.shot}
+                name={p.name}
+              />
             </article>
           ))}
         </div>
