@@ -37,7 +37,14 @@ export default function RootLayout({
       lang="en"
       className={`${spectral.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html: `<style>.reveal{opacity:1!important;transform:none!important}</style>`,
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

@@ -24,6 +24,25 @@ body { margin: 0; }
   50% { transform: translateY(-6px); }
 }
 
+/* ─── Scroll reveal (replaces AOS) ───
+   Hidden by default; scroll-reveal.tsx adds `.is-visible` via an
+   IntersectionObserver as each element scrolls in. Only opacity +
+   transform animate, so it stays on the compositor. With JS disabled
+   the <noscript> override in layout keeps everything visible, and we
+   skip the motion entirely for prefers-reduced-motion. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
 .nav-link {
   text-decoration: none;
   color: #5d544a;
@@ -72,6 +91,31 @@ body { margin: 0; }
 }
 .btn-outline:hover { border-color: var(--accent, #BC5A38); color: var(--accent, #BC5A38); }
 
+/* ─── Compact per-project action buttons (Live demo / Source) ─── */
+.project-link-primary,
+.project-link-outline {
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.project-link-primary { background: #26201A; color: #FBF7EF; }
+.project-link-primary:hover { background: var(--accent, #BC5A38); }
+.project-link-outline { border: 1px solid rgba(38, 32, 26, 0.22); color: #26201A; }
+.project-link-outline:hover { border-color: var(--accent, #BC5A38); color: var(--accent, #BC5A38); }
+/* Empty live/source field → render the button greyed out and non-clickable */
+.project-link-primary.is-disabled,
+.project-link-outline.is-disabled {
+  opacity: .42;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .project-card { transition: border-color .2s ease, box-shadow .2s ease; }
 .project-card:hover {
   border-color: rgba(188, 90, 56, 0.5) !important;
@@ -81,7 +125,15 @@ body { margin: 0; }
 .repo-card { transition: border-color .2s ease, transform .2s ease; }
 .repo-card:hover {
   border-color: rgba(188, 90, 56, 0.5) !important;
-  transform: translateY(-2px);
+  /* !important so the hover lift wins over the revealed `.reveal.is-visible { transform: none }` */
+  transform: translateY(-2px) !important;
+}
+
+/* "Opens elsewhere" cue on each workbench card */
+.repo-arrow { transition: color .2s ease, transform .2s ease; }
+.repo-card:hover .repo-arrow {
+  color: var(--accent, #BC5A38);
+  transform: translate(2px, -2px);
 }
 
 .stack-pill { transition: border-color .2s ease, color .2s ease; }
@@ -100,4 +152,88 @@ body { margin: 0; }
 .social-link:hover {
   color: #F6EEDD !important;
   padding-left: 10px !important;
+}
+
+/* ─── Mobile nav contact (hidden on desktop) ─── */
+.nav-contact-mobile { display: none; }
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+  /* Nav */
+  .nav-inner { padding: 13px 20px !important; }
+  .nav-links { display: none !important; }
+  .nav-contact-mobile { display: inline-flex !important; }
+
+  /* Hero */
+  .hero-section { padding: 40px 20px 36px !important; }
+  .hero-grid { grid-template-columns: 1fr !important; }
+  .hero-image-col { display: none; }
+  .hero-eyebrow { letter-spacing: .1em !important; font-size: 12px !important; }
+  .hero-title { font-size: 36px !important; line-height: 1.1 !important; }
+  .hero-lead { font-size: 16px !important; margin-top: 22px !important; }
+  .stat-strip { grid-template-columns: repeat(2, 1fr) !important; margin-top: 40px !important; }
+  .stat-item { padding: 16px 10px !important; }
+  .stat-item:nth-child(odd) { padding-left: 0 !important; border-right: 1px solid rgba(38,32,26,0.1) !important; }
+  .stat-item:nth-child(even) { padding-right: 0 !important; border-right: none !important; }
+  .stat-value { font-size: 25px !important; }
+
+  /* Section padding — trim the oversized desktop vertical rhythm on mobile */
+  .section-inner { padding-left: 20px !important; padding-right: 20px !important; }
+  .section-pad { padding-left: 20px !important; padding-right: 20px !important; padding-top: 56px !important; }
+  .research-section { padding: 56px 0 !important; }
+  .footer-section { margin-top: 0 !important; padding-top: 56px !important; }
+
+  /* Section headings */
+  .section-title { font-size: 28px !important; line-height: 1.12 !important; }
+
+  /* Research — flip so the diagram/side panel sits on top, steps below */
+  .research-card { grid-template-columns: 1fr !important; padding: 22px 20px !important; gap: 24px !important; }
+  .research-card-side { display: flex !important; order: 1; }
+  .research-card-main { order: 2; }
+  .research-flagship-title { font-size: 23px !important; }
+  .research-card-sec { padding: 24px 20px !important; gap: 18px !important; }
+
+  /* Featured projects — flip so the screenshot sits on top, text below */
+  .project-card { grid-template-columns: 1fr !important; }
+  .project-content { padding: 22px 20px !important; order: 2; }
+  .project-title { font-size: 22px !important; }
+  /* Hide the decorative placeholder panel on mobile, but keep real screenshots */
+  .project-shot { display: none !important; }
+  .project-shot.has-image {
+    order: 1;
+    display: block !important;
+    border-left: none !important;
+    border-top: none !important;
+    border-bottom: 1px solid rgba(38,32,26,0.08);
+    min-height: 210px !important;
+  }
+
+  /* Larger tap targets on touch screens */
+  .nav-contact-mobile { padding: 11px 20px !important; }
+  .project-link-primary, .project-link-outline { padding: 11px 18px !important; }
+
+  /* More projects */
+  .more-grid { grid-template-columns: 1fr !important; }
+
+  /* Stack */
+  .stack-outer { grid-template-columns: 1fr !important; }
+  .stack-group { grid-template-columns: 1fr !important; gap: 10px !important; padding-right: 0 !important; }
+
+  /* Timeline */
+  .tl-item { grid-template-columns: 1fr !important; gap: 6px !important; }
+  .tl-date { padding-bottom: 2px; }
+
+  /* Contact */
+  .contact-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .contact-h2 { font-size: 32px !important; }
+  .footer-bottom { flex-direction: column !important; align-items: flex-start !important; gap: 6px !important; }
+}
+
+@media (max-width: 480px) {
+  .hero-title { font-size: 30px !important; }
+  .contact-h2 { font-size: 26px !important; }
+  .section-title { font-size: 24px !important; }
+  .project-title { font-size: 20px !important; }
+  .research-flagship-title { font-size: 21px !important; }
+  .stat-value { font-size: 23px !important; }
 }

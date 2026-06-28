@@ -1,59 +1,82 @@
 /* eslint-disable react/jsx-no-comment-textnodes */
-"use client";
-
-import { useEffect } from "react";
 import Image from "next/image";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import ScrollReveal from "./scroll-reveal";
 
 const cxrTags = [
   "Python", "GCP Translation", "GCS", "PyTorch",
   "Hugging Face", "Unsloth", "LoRA", "Parquet",
 ];
 
-const featured = [
+type Project = {
+  tag: string;
+  name: string;
+  status: string;
+  role: string;
+  desc: string;
+  stack: string[];
+  shot: string;
+  // Optional "view my work" fields — fill any that apply:
+  image?: string;   // screenshot in /public, e.g. "/work/keel.jpg" (falls back to the placeholder panel when empty)
+  live?: string;    // public demo/site URL → renders a "Live demo" button
+  source?: string;  // repo URL for OSS projects → renders a "Source" button (leave "" for closed-source)
+};
+
+const featured: Project[] = [
   {
     tag: "01",
     name: "Alam Hijau Babel",
-    status: "Live client · ongoing",
-    role: "Solo — full-stack + client consulting",
+    status: "Live Client · Ongoing",
+    role: "Solo Full-stack + client consulting",
     desc: "A POS + e-commerce platform for a real client. I own the whole thing: stack choices, the build, and direct consulting with the owner on infrastructure, cost, and product decisions.",
     stack: ["Laravel", "Inertia", "React", "TypeScript", "Tailwind", "MySQL"],
     shot: "POS + storefront UI",
+    image: "/alam_hijau.png",
+    live: "",
+    source: "",
   },
   {
     tag: "02",
     name: "Drexa Trading",
-    status: "Crypto CEX",
+    status: "OSS · Crypto CEX",
     role: "Project manager + backend",
     desc: "A centralized crypto exchange. I built the matching engine and the P2P system, and coordinated the team, the stack, and the roadmap end to end.",
-    stack: ["Go", "Next.js", "PostgreSQL", "Tailwind", "Framer Motion"],
+    stack: ["Go", "Next.js", "Tailwind", "PostgreSQL", "Tatum Wallet", "Binance WS", "Payment & KYC Integration"],
     shot: "trading + order book",
+    image: "/drexa.png",
+    live: "",
+    source: "https://github.com/Hapis-Supremacy/drexa-backend",
   },
   {
     tag: "03",
     name: "Mathify",
-    status: "Math course app",
+    status: "Closed Source · Ongoing",
     role: "Project manager + backend",
     desc: "An online math-course platform. Led the team as PM, and built Auth, RBAC, and the admin user-management panel — deletion, disabling, and revoking premium access.",
-    stack: ["Jakarta EE", "Java MVC", "Bootstrap", "MySQL"],
+    stack: ["Spring Boot", "Next Js", "Tailwind", "PostgreSQL", "Cloudinary", "Midtrans"],
     shot: "course + admin panel",
+    image: "/mathify.png",
+    live: "",
+    source: "",
   },
   {
     tag: "04",
     name: "Keel",
-    status: "Asset and Portfolio Tracker App",
-    role: "Solo Independent Project + Business Owner",
+    status: "Closed Source · Ongoing",
+    role: "Independent Project + Business Owner",
     desc: "A portfolio management platform that records buy/sell transactions across stocks, cryptocurrencies, bonds, and gold. Computes portfolio performance, allocation, and Graham-style rebalancing recommendations using live market data from external APIs.",
     stack: [
       "React",
       "TypeScript",
       "Tauri",
+      "Rust",
       "SQLite",
       "Drizzle ORM",
       "Market Data API / Websocket",
     ],
     shot: "dashboard panel and transaction",
+    image: "/keel.png",
+    live: "",
+    source: "",
   },
 ];
 
@@ -90,44 +113,55 @@ const more = [
   },
   {
     name: "Mathify Lite",
-    desc: "Gamified math learning platform with courses, quizzes, achievements, streaks, and premium plans — Jakarta EE, JSP, MySQL.",
+    desc: "OSS Lite Version of Mathify — Gamified math learning platform with courses, quizzes, achievements, streaks, and premium plans.",
     lang: "Java",
     link: "https://github.com/Hapis-Supremacy/mathify-lite",
   },
 ];
 
 const stack = [
-  { group: "Languages", items: ["Go", "TypeScript", "Python", "Dart", "Java", "PHP", "C", "C++", "C#", "Kotlin", "Solidity", "R", "Pascal"] },
+  { group: "Languages", items: ["Go", "Rust", "TypeScript", "Python", "Dart", "Java", "PHP", "C", "C++", "Solidity", "R"] },
   { group: "Frontend", items: ["React", "Next.js", "Tauri", "Flutter", "HTMX", "Tailwind", "Alpine", "Bootstrap"] },
-  { group: "Backend", items: ["Go", "Node Js", "Express", "Laravel", "Jakarta EE", "Prisma", "ORM", "REST APIs", "Websockets", "Graph QL"] },
-  { group: "Data & infra", items: ["PostgreSQL", "pgvector", "MySQL", "Firebase", "Cloudinary", "Google Cloud Platform", "Docker", "Kubernetes", "Github Actions"] },
+  { group: "Backend", items: ["Go", "Rust", "Node Js", "Express", "Laravel", "Spring Boot", "Jakarta EE", "Prisma", "ORM", "REST APIs", "Websockets", "Graph QL"] },
+  { group: "Data & infra", items: ["PostgreSQL", "pgvector", "MySQL", "Firebase", "Firestore", "Cloudinary", "Google Cloud Platform", "Docker", "Kubernetes", "Github Actions"] },
   { group: "ML / research", items: ["NumPy", "PyTorch", "sckit-learn", "Unsloth", "LoRA", "Bits and Bytes"] },
-  { group: "Data Science", items: ["Excel", "R Studio", "Python", "SQL"] },
+  { group: "Data Science", items: ["Excel", "R Studio", "Python", "Pandas", "Matplotlib", "SQL"] },
   { group: "Web3 / DApps", items: ["Solidity", "Hardhat", "Foundry", "ethers.js", "IPFS", "The Graph", "MetaMask SDK", "ERC-20 / ERC-721"] },
-  { group: "Game Development", items: ["C#", "Unity", "Python", "Plastic SCM"] },
 ];
 
 const timeline = [
   {
-    when: "2026 — Present",
+    when: "May 2026 — Present",
     role: "Research Assistant · Medical AI",
     org: "Indo-CXR-VQA",
     note: "Building the first Indonesian chest-X-ray VQA dataset and fine-tuning LLaVA-Med for low-resource medical question answering.",
   },
   {
-    when: "2026 — Present",
+    when: "May 2026 — Present",
     role: "Research Assistant · Taylor-Green Vortex",
     org: "Modelling and Simulation Laboratory",
     note: "Conducted research on Physics-Informed Neural Networks (PINNs) for Taylor–Green vortex fluid simulation, strengthening understanding of scientific modelling and numerical simulation.",
   },
   {
-    when: "2026 — Present",
+    when: "Feb 2026 — Present",
     role: "Freelance Full-stack Engineer",
     org: "Client & team projects",
     note: "Paid systems work in Go + React and Laravel — owning architecture, leading teams, and consulting with clients.",
   },
   {
-    when: "2024 — Present",
+    when: "Jan 2026 — Jun 2026",
+    role: "Teaching Assistant · Problem Set Design",
+    org: "Telkom University",
+    note: "Designed problem sets, quizzes, and practicum exercises for algorithm and programming courses. Collaborated with the lecturer to align assessments with learning objectives and supported evaluation of student performance through custom materials.",
+  },
+  {
+    when: "Sep 2025 — Feb 2026",
+    role: "Staff Muda · SEAL Division",
+    org: "Himpunan Mahasiswa S1 Informatika Telkom University",
+    note: "Planned and executed offline and online events supporting academic and research activities. Organized company visits to strengthen industry connections, collaborated with external partners to deliver impactful programs, and managed event documentation, participant coordination, and post-event evaluation.",
+  },
+  {
+    when: "Sep 2024 — Present",
     role: "B.S. Informatics",
     org: "Telkom University",
     note: "Focused on systems, software engineering, and applied AI research.",
@@ -153,16 +187,62 @@ const serif = "'Spectral',serif";
 const sans = "'Hanken Grotesk',-apple-system,system-ui,sans-serif";
 const accent = "var(--accent,#BC5A38)";
 
-export default function Home() {
-  useEffect(() => {
-    AOS.init({
-      duration: 700,
-      easing: "ease-out",
-      once: true,
-      offset: 60,
-    });
-  }, []);
+function GithubIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+      <path d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.21 3.44 9.63 8.21 11.19.6.11.82-.25.82-.56 0-.28-.01-1.02-.02-2-3.34.71-4.04-1.58-4.04-1.58-.55-1.37-1.34-1.74-1.34-1.74-1.09-.73.08-.72.08-.72 1.21.08 1.84 1.22 1.84 1.22 1.07 1.8 2.81 1.28 3.5.98.11-.76.42-1.28.76-1.57-2.67-.3-5.47-1.31-5.47-5.83 0-1.29.47-2.34 1.24-3.17-.12-.3-.54-1.52.12-3.16 0 0 1.01-.32 3.3 1.21.96-.26 1.98-.39 3-.4 1.02.01 2.04.14 3 .4 2.29-1.53 3.29-1.21 3.29-1.21.66 1.64.24 2.86.12 3.16.77.83 1.24 1.88 1.24 3.17 0 4.53-2.81 5.53-5.49 5.82.43.36.81 1.08.81 2.18 0 1.58-.01 2.85-.01 3.24 0 .31.22.68.83.56C20.56 21.91 24 17.5 24 12.29 24 5.78 18.63.5 12 .5z" />
+    </svg>
+  );
+}
 
+function GlobeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="2" y1="12" x2="22" y2="12" />
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+    </svg>
+  );
+}
+
+function ArrowUpRight() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <line x1="7" y1="17" x2="17" y2="7" />
+      <polyline points="7 7 17 7 17 17" />
+    </svg>
+  );
+}
+
+function ProjectLink({
+  href,
+  label,
+  icon,
+  variant,
+}: {
+  href?: string;
+  label: string;
+  icon: React.ReactNode;
+  variant: "primary" | "outline";
+}) {
+  const cls = variant === "primary" ? "project-link-primary" : "project-link-outline";
+  if (!href) {
+    return (
+      <span className={`${cls} is-disabled`} aria-disabled="true">
+        {icon}
+        {label}
+      </span>
+    );
+  }
+  return (
+    <a href={href} target="_blank" rel="noopener" className={cls}>
+      {icon}
+      {label}
+    </a>
+  );
+}
+
+export default function Home() {
   return (
     <div
       data-portfolio-root
@@ -175,6 +255,8 @@ export default function Home() {
         overflowX: "hidden",
       }}
     >
+      <ScrollReveal />
+
       {/* NAV */}
       <nav
         style={{
@@ -187,6 +269,7 @@ export default function Home() {
         }}
       >
         <div
+          className="nav-inner"
           style={{
             maxWidth: 1180,
             margin: "0 auto",
@@ -209,20 +292,21 @@ export default function Home() {
             </span>
             <span style={{ fontFamily: mono, fontSize: 13, letterSpacing: ".02em" }}>Muhammad Hafizh</span>
           </a>
-          <div style={{ display: "flex", alignItems: "center", gap: 30 }}>
+          <div className="nav-links" style={{ display: "flex", alignItems: "center", gap: 30 }}>
             <a href="#research" className="nav-link">Research</a>
             <a href="#projects" className="nav-link">Work</a>
             <a href="#stack" className="nav-link">Stack</a>
             <a href="#experience" className="nav-link">Path</a>
             <a href="#contact" className="nav-contact">Contact</a>
           </div>
+          <a href="#contact" className="nav-contact nav-contact-mobile">Contact</a>
         </div>
       </nav>
 
       {/* HERO */}
-      <header id="top" style={{ maxWidth: 1180, margin: "0 auto", padding: "78px 40px 70px" }}>
-        <div data-aos="fade-up">
-          <div style={{ display: "grid", gridTemplateColumns: "1.45fr 1fr", gap: 56, alignItems: "center" }}>
+      <header id="top" className="hero-section" style={{ maxWidth: 1180, margin: "0 auto", padding: "78px 40px 70px" }}>
+        <div className="reveal">
+          <div className="hero-grid" style={{ display: "grid", gridTemplateColumns: "1.45fr 1fr", gap: 56, alignItems: "center" }}>
             <div>
               <div
                 style={{
@@ -236,10 +320,11 @@ export default function Home() {
                   Open to AI research roles &amp; freelance
                 </span>
               </div>
-              <p style={{ margin: "0 0 18px", fontFamily: mono, fontSize: 13, letterSpacing: ".16em", textTransform: "uppercase", color: accent }}>
+              <p className="hero-eyebrow" style={{ margin: "0 0 18px", fontFamily: mono, fontSize: 13, letterSpacing: ".16em", textTransform: "uppercase", color: accent }}>
                 Muhammad Hafizh — Informatics, Telkom University
               </p>
               <h1
+                className="hero-title"
                 style={{
                   margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 62,
                   lineHeight: 1.04, letterSpacing: "-0.015em", color: "#231d17",
@@ -250,7 +335,7 @@ export default function Home() {
                 {" "}to the{" "}
                 <em style={{ fontStyle: "italic", color: accent }}>model</em>.
               </h1>
-              <p style={{ margin: "26px 0 0", fontSize: 18, lineHeight: 1.6, color: "#544b41", maxWidth: 520 }}>
+              <p className="hero-lead" style={{ margin: "26px 0 0", fontSize: 18, lineHeight: 1.6, color: "#544b41", maxWidth: 520 }}>
                 Full-stack engineer and AI researcher with experience building CEX matching engines, P2P escrow systems, POS platforms, e-commerce applications, and medical vision-language AI.
               </p>
               <div style={{ display: "flex", gap: 14, marginTop: 34, flexWrap: "wrap" }}>
@@ -261,7 +346,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div style={{ position: "relative" }}>
+            <div className="hero-image-col" style={{ position: "relative" }}>
               <div
                 style={{
                   position: "relative",
@@ -293,8 +378,7 @@ export default function Home() {
 
           {/* stat strip */}
           <div
-            data-aos="fade-up"
-            data-aos-delay="80"
+            className="stat-strip reveal"
             style={{
               display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 0, marginTop: 64,
               borderTop: "1px solid rgba(38,32,26,0.13)", borderBottom: "1px solid rgba(38,32,26,0.13)",
@@ -308,12 +392,13 @@ export default function Home() {
             ].map((s, i) => (
               <div
                 key={i}
+                className="stat-item"
                 style={{
                   padding: i === 0 ? "22px 24px 22px 0" : i === 3 ? "22px 0 22px 24px" : "22px 24px",
                   borderRight: s.right ? "1px solid rgba(38,32,26,0.1)" : undefined,
                 }}
               >
-                <div style={{ fontFamily: serif, fontSize: 30, fontWeight: 500, color: "#231d17" }}>{s.value}</div>
+                <div className="stat-value" style={{ fontFamily: serif, fontSize: 30, fontWeight: 500, color: "#231d17" }}>{s.value}</div>
                 <div style={{ fontSize: 13, color: "#6e6457", marginTop: 2 }}>{s.label}</div>
               </div>
             ))}
@@ -322,17 +407,17 @@ export default function Home() {
       </header>
 
       {/* RESEARCH */}
-      <section id="research" style={{ background: "#211B15", color: "#EFE6D5", padding: "84px 0" }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 40px" }}>
+      <section id="research" className="research-section" style={{ background: "#211B15", color: "#EFE6D5", padding: "84px 0" }}>
+        <div className="section-inner" style={{ maxWidth: 1180, margin: "0 auto", padding: "0 40px" }}>
           <div
-            data-aos="fade-up"
+            className="research-header reveal"
             style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 20, flexWrap: "wrap", marginBottom: 44 }}
           >
             <div>
               <p style={{ margin: "0 0 12px", fontFamily: mono, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase", color: accent }}>
                 // AI Research
               </p>
-              <h2 style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 42, lineHeight: 1.08, letterSpacing: "-0.01em", color: "#F6EEDD" }}>
+              <h2 className="section-title" style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 42, lineHeight: 1.08, letterSpacing: "-0.01em", color: "#F6EEDD" }}>
                 Building AI for places it doesn&apos;t<br />usually reach.
               </h2>
             </div>
@@ -343,20 +428,20 @@ export default function Home() {
 
           {/* primary research card */}
           <article
-            data-aos="fade-up"
+            className="research-card reveal"
             style={{
               background: "#2A231B", border: "1px solid rgba(239,230,213,0.1)", borderRadius: 18, padding: 38,
               display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: 42,
             }}
           >
-            <div>
+            <div className="research-card-main">
               <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16, flexWrap: "wrap" }}>
                 <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".06em", color: "#211B15", background: accent, padding: "5px 11px", borderRadius: 999, fontWeight: 500 }}>
                   FLAGSHIP
                 </span>
                 <span style={{ fontFamily: mono, fontSize: 12, color: "#9a8f7b" }}>paper in submission · conference</span>
               </div>
-              <h3 style={{ margin: "0 0 6px", fontFamily: serif, fontWeight: 600, fontSize: 27, color: "#F6EEDD" }}>Indo-CXR-VQA</h3>
+              <h3 className="research-flagship-title" style={{ margin: "0 0 6px", fontFamily: serif, fontWeight: 600, fontSize: 27, color: "#F6EEDD" }}>Indo-CXR-VQA</h3>
               <p style={{ margin: "0 0 22px", fontSize: 15, color: "#b6ab97" }}>
                 The first Indonesian-language Chest X-ray Visual Question Answering dataset &amp; model.
               </p>
@@ -379,7 +464,7 @@ export default function Home() {
                 ))}
               </ul>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            <div className="research-card-side" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               <div
                 style={{
                   position: "relative",
@@ -417,8 +502,7 @@ export default function Home() {
 
           {/* secondary research card */}
           <article
-            data-aos="fade-up"
-            data-aos-delay="60"
+            className="reveal research-card-sec"
             style={{
               marginTop: 18, background: "#2A231B", border: "1px solid rgba(239,230,213,0.1)", borderRadius: 18,
               padding: "30px 38px", display: "flex", alignItems: "center", gap: 32, flexWrap: "wrap",
@@ -450,36 +534,34 @@ export default function Home() {
       </section>
 
       {/* FEATURED PROJECTS */}
-      <section id="projects" style={{ maxWidth: 1180, margin: "0 auto", padding: "88px 40px 30px" }}>
-        <div data-aos="fade-up" style={{ marginBottom: 46 }}>
+      <section id="projects" className="section-pad" style={{ maxWidth: 1180, margin: "0 auto", padding: "88px 40px 30px" }}>
+        <div className="reveal" style={{ marginBottom: 46 }}>
           <p style={{ margin: "0 0 12px", fontFamily: mono, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase", color: accent }}>
             // Featured work
           </p>
-          <h2 style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 42, lineHeight: 1.08, letterSpacing: "-0.01em", color: "#231d17" }}>
+          <h2 className="section-title" style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 42, lineHeight: 1.08, letterSpacing: "-0.01em", color: "#231d17" }}>
             Things I led, architected,<br />and shipped.
           </h2>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-          {featured.map((p, i) => (
+          {featured.map((p) => (
             <article
               key={p.tag}
-              data-aos="fade-up"
-              data-aos-delay={i * 60}
-              className="project-card"
+              className="project-card reveal"
               style={{
                 background: "#FBF7EF", border: "1px solid rgba(38,32,26,0.1)", borderRadius: 18, overflow: "hidden",
                 display: "grid", gridTemplateColumns: "1.4fr 1fr",
               }}
             >
-              <div style={{ padding: "34px 36px" }}>
+              <div className="project-content" style={{ padding: "34px 36px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 13, marginBottom: 16 }}>
                   <span style={{ fontFamily: serif, fontSize: 18, color: accent }}>{p.tag}</span>
                   <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".05em", color: "#7a7062", border: "1px solid rgba(38,32,26,0.16)", padding: "4px 10px", borderRadius: 999 }}>
                     {p.status}
                   </span>
                 </div>
-                <h3 style={{ margin: "0 0 6px", fontFamily: serif, fontWeight: 600, fontSize: 28, color: "#231d17" }}>{p.name}</h3>
+                <h3 className="project-title" style={{ margin: "0 0 6px", fontFamily: serif, fontWeight: 600, fontSize: 28, color: "#231d17" }}>{p.name}</h3>
                 <p style={{ margin: "0 0 16px", fontFamily: mono, fontSize: 12.5, color: accent }}>{p.role}</p>
                 <p style={{ margin: "0 0 22px", fontSize: 15, lineHeight: 1.62, color: "#544b41", maxWidth: 440 }}>{p.desc}</p>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
@@ -489,17 +571,32 @@ export default function Home() {
                     </span>
                   ))}
                 </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 22 }}>
+                  <ProjectLink href={p.live} label="Live demo" icon={<GlobeIcon />} variant="primary" />
+                  <ProjectLink href={p.source} label="Source" icon={<GithubIcon />} variant="outline" />
+                </div>
               </div>
               <div
+                className={`project-shot${p.image ? " has-image" : ""}`}
                 style={{
                   position: "relative",
                   background: "repeating-linear-gradient(135deg,#ece2cf,#ece2cf 11px,#f1e9d8 11px,#f1e9d8 22px)",
                   borderLeft: "1px solid rgba(38,32,26,0.08)", display: "grid", placeItems: "center", minHeight: 230,
                 }}
               >
-                <span style={{ fontFamily: mono, fontSize: 11, color: "#8a7f6e", background: "rgba(251,247,239,0.85)", padding: "7px 12px", borderRadius: 7 }}>
-                  [ {p.shot} ]
-                </span>
+                {p.image ? (
+                  <Image
+                    src={p.image}
+                    alt={`${p.name} — ${p.shot}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 460px"
+                    style={{ objectFit: "cover" }}
+                  />
+                ) : (
+                  <span style={{ fontFamily: mono, fontSize: 11, color: "#8a7f6e", background: "rgba(251,247,239,0.85)", padding: "7px 12px", borderRadius: 7 }}>
+                    [ {p.shot} ]
+                  </span>
+                )}
               </div>
             </article>
           ))}
@@ -507,9 +604,9 @@ export default function Home() {
       </section>
 
       {/* MORE PROJECTS */}
-      <section id="more" style={{ maxWidth: 1180, margin: "0 auto", padding: "60px 40px 30px" }}>
+      <section id="more" className="section-pad" style={{ maxWidth: 1180, margin: "0 auto", padding: "60px 40px 30px" }}>
         <div
-          data-aos="fade-up"
+          className="reveal"
           style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 16, marginBottom: 28, flexWrap: "wrap" }}
         >
           <h2 style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 28, color: "#231d17" }}>More from the workbench</h2>
@@ -517,16 +614,14 @@ export default function Home() {
             github.com/Gimerbone →
           </a>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 16 }}>
-          {more.map((r, i) => (
+        <div className="more-grid" style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 16 }}>
+          {more.map((r) => (
             <a
               key={r.name}
               href={r.link}
               target="_blank"
               rel="noopener"
-              data-aos="fade-up"
-              data-aos-delay={i * 50}
-              className="repo-card"
+              className="repo-card reveal"
               style={{
                 textDecoration: "none", color: "inherit", background: "#FBF7EF",
                 border: "1px solid rgba(38,32,26,0.1)", borderRadius: 14, padding: "22px 24px",
@@ -535,9 +630,14 @@ export default function Home() {
             >
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
                 <h3 style={{ margin: 0, fontFamily: serif, fontWeight: 600, fontSize: 18, color: "#231d17" }}>{r.name}</h3>
-                <span style={{ fontFamily: mono, fontSize: 11, color: "#211B15", background: "#F0E8D7", padding: "3px 9px", borderRadius: 6 }}>
-                  {r.lang}
-                </span>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
+                  <span style={{ fontFamily: mono, fontSize: 11, color: "#211B15", background: "#F0E8D7", padding: "3px 9px", borderRadius: 6 }}>
+                    {r.lang}
+                  </span>
+                  <span className="repo-arrow" aria-hidden="true" style={{ display: "inline-flex", color: "#a89e8b" }}>
+                    <ArrowUpRight />
+                  </span>
+                </div>
               </div>
               <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: "#6e6457" }}>{r.desc}</p>
             </a>
@@ -546,19 +646,18 @@ export default function Home() {
       </section>
 
       {/* STACK */}
-      <section id="stack" style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 40px 30px" }}>
-        <div data-aos="fade-up" style={{ marginBottom: 36 }}>
+      <section id="stack" className="section-pad" style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 40px 30px" }}>
+        <div className="reveal" style={{ marginBottom: 36 }}>
           <p style={{ margin: "0 0 12px", fontFamily: mono, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase", color: accent }}>
             // Toolkit
           </p>
-          <h2 style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 42, lineHeight: 1.08, color: "#231d17" }}>Stack I reach for</h2>
+          <h2 className="section-title" style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 42, lineHeight: 1.08, color: "#231d17" }}>Stack I reach for</h2>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 0, borderTop: "1px solid rgba(38,32,26,0.13)" }}>
-          {stack.map((g, i) => (
+        <div className="stack-outer" style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 0, borderTop: "1px solid rgba(38,32,26,0.13)" }}>
+          {stack.map((g) => (
             <div
               key={g.group}
-              data-aos="fade-up"
-              data-aos-delay={i * 50}
+              className="stack-group reveal"
               style={{
                 padding: "24px 26px 24px 0", borderBottom: "1px solid rgba(38,32,26,0.1)",
                 display: "grid", gridTemplateColumns: "140px 1fr", gap: 18, alignItems: "start",
@@ -587,12 +686,12 @@ export default function Home() {
       </section>
 
       {/* TIMELINE */}
-      <section id="experience" style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 40px 40px" }}>
-        <div data-aos="fade-up" style={{ marginBottom: 44 }}>
+      <section id="experience" className="section-pad" style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 40px 40px" }}>
+        <div className="reveal" style={{ marginBottom: 44 }}>
           <p style={{ margin: "0 0 12px", fontFamily: mono, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase", color: accent }}>
             // The path
           </p>
-          <h2 style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 42, lineHeight: 1.08, color: "#231d17" }}>
+          <h2 className="section-title" style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 42, lineHeight: 1.08, color: "#231d17" }}>
             Where I&apos;ve been
           </h2>
         </div>
@@ -600,14 +699,13 @@ export default function Home() {
           {timeline.map((e, i) => (
             <div
               key={i}
-              data-aos="fade-up"
-              data-aos-delay={i * 60}
+              className="tl-item reveal"
               style={{
                 display: "grid", gridTemplateColumns: "200px 1fr", gap: 30, padding: "26px 0",
                 borderTop: "1px solid rgba(38,32,26,0.13)",
               }}
             >
-              <div style={{ fontFamily: mono, fontSize: 13, color: "#7a7062", paddingTop: 3 }}>{e.when}</div>
+              <div className="tl-date" style={{ fontFamily: mono, fontSize: 13, color: "#7a7062", paddingTop: 3 }}>{e.when}</div>
               <div style={{ display: "flex", gap: 18 }}>
                 <span style={{ width: 11, height: 11, borderRadius: "50%", background: accent, marginTop: 6, flexShrink: 0 }} />
                 <div>
@@ -622,10 +720,10 @@ export default function Home() {
       </section>
 
       {/* CONTACT / FOOTER */}
-      <footer id="contact" style={{ background: "#211B15", color: "#EFE6D5", marginTop: 50, padding: "80px 0 40px" }}>
-        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 40px" }}>
+      <footer id="contact" className="footer-section" style={{ background: "#211B15", color: "#EFE6D5", marginTop: 50, padding: "80px 0 40px" }}>
+        <div className="section-inner" style={{ maxWidth: 1180, margin: "0 auto", padding: "0 40px" }}>
           <div
-            data-aos="fade-up"
+            className="contact-grid reveal"
             style={{
               display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 48, alignItems: "end",
               paddingBottom: 54, borderBottom: "1px solid rgba(239,230,213,0.12)",
@@ -635,7 +733,7 @@ export default function Home() {
               <p style={{ margin: "0 0 16px", fontFamily: mono, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase", color: accent }}>
                 // Let&apos;s talk
               </p>
-              <h2 style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 50, lineHeight: 1.05, letterSpacing: "-0.015em", color: "#F6EEDD" }}>
+              <h2 className="contact-h2" style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 50, lineHeight: 1.05, letterSpacing: "-0.015em", color: "#F6EEDD" }}>
                 Have a project, role, or research idea?
               </h2>
               <a
@@ -650,7 +748,7 @@ export default function Home() {
                 gimerbone@gmail.com <span style={{ fontFamily: mono }}>→</span>
               </a>
             </div>
-            <div data-aos="fade-up" data-aos-delay="80" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <div className="reveal" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
               {links.map((l) => (
                 <a
                   key={l.kind}
@@ -669,7 +767,7 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, paddingTop: 28, flexWrap: "wrap" }}>
+          <div className="footer-bottom" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, paddingTop: 28, flexWrap: "wrap" }}>
             <span style={{ fontFamily: mono, fontSize: 12, color: "#9a8f7b" }}>Muhammad Hafizh · Bandung, Indonesia</span>
             <span style={{ fontFamily: mono, fontSize: 12, color: "#9a8f7b" }}>
               © 2026 · built from scratch
