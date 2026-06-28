@@ -207,7 +207,7 @@ export default function Home() {
             >
               H
             </span>
-            <span style={{ fontFamily: mono, fontSize: 13, letterSpacing: ".02em" }}>gimerbone</span>
+            <span style={{ fontFamily: mono, fontSize: 13, letterSpacing: ".02em" }}>Muhammad Hafizh</span>
           </a>
           <div style={{ display: "flex", alignItems: "center", gap: 30 }}>
             <a href="#research" className="nav-link">Research</a>
