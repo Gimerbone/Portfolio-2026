@@ -1,65 +1,683 @@
+/* eslint-disable react/jsx-no-comment-textnodes */
+"use client";
+
+import { useEffect } from "react";
 import Image from "next/image";
+import AOS from "aos";
+import "aos/dist/aos.css";
+
+const cxrTags = [
+  "Python", "GCP Translation", "GCS", "PyTorch",
+  "Hugging Face", "Unsloth", "LoRA", "Parquet",
+];
+
+const featured = [
+  {
+    tag: "01",
+    name: "Alam Hijau Babel",
+    status: "Live client · ongoing",
+    role: "Solo — full-stack + client consulting",
+    desc: "A POS + e-commerce platform for a real client. I own the whole thing: stack choices, the build, and direct consulting with the owner on infrastructure, cost, and product decisions.",
+    stack: ["Laravel", "Inertia", "React", "TypeScript", "Tailwind", "MySQL"],
+    shot: "POS + storefront UI",
+  },
+  {
+    tag: "02",
+    name: "Drexa Trading",
+    status: "Crypto CEX",
+    role: "Project manager + backend",
+    desc: "A centralized crypto exchange. I built the matching engine and the P2P system, and coordinated the team, the stack, and the roadmap end to end.",
+    stack: ["Go", "Next.js", "PostgreSQL", "Tailwind", "Framer Motion"],
+    shot: "trading + order book",
+  },
+  {
+    tag: "03",
+    name: "Mathify",
+    status: "Math course app",
+    role: "Project manager + backend",
+    desc: "An online math-course platform. Led the team as PM, and built Auth, RBAC, and the admin user-management panel — deletion, disabling, and revoking premium access.",
+    stack: ["Jakarta EE", "Java MVC", "Bootstrap", "MySQL"],
+    shot: "course + admin panel",
+  },
+  {
+    tag: "04",
+    name: "Keel",
+    status: "Asset and Portfolio Tracker App",
+    role: "Solo Independent Project + Business Owner",
+    desc: "A portfolio management platform that records buy/sell transactions across stocks, cryptocurrencies, bonds, and gold. Computes portfolio performance, allocation, and Graham-style rebalancing recommendations using live market data from external APIs.",
+    stack: [
+      "React",
+      "TypeScript",
+      "Tauri",
+      "SQLite",
+      "Drizzle ORM",
+      "Market Data API / Websocket",
+    ],
+    shot: "dashboard panel and transaction",
+  },
+];
+
+const more = [
+  {
+    name: "Chess AI Engine",
+    desc: "Modular chess engine with alpha–beta search, quiescence, and UCI support — built for extensibility and future NNUE integration.",
+    lang: "C++",
+    link: "https://github.com/AKAA-2025/Chess-AI-Engine",
+  },
+  {
+    name: "363 Backend",
+    desc: "Go REST API backend for the *858# mobile services platform.",
+    lang: "Go",
+    link: "https://github.com/Hapis-Supremacy/363-backend",
+  },
+  {
+    name: "Drexa Backend",
+    desc: "Go backend powering the Drexa crypto exchange — matching engine, P2P trading, and real-time WebSocket feeds.",
+    lang: "Go",
+    link: "https://github.com/Hapis-Supremacy/drexa-backend",
+  },
+  {
+    name: "DDSEAL Information Center",
+    desc: "Information Center Website for SEAL's Double Decker 2025.",
+    lang: "TypeScript",
+    link: "https://github.com/Gimerbone/DDSEAL-Information-Center",
+  },
+  {
+    name: "Toonies",
+    desc: "A mobile anime streaming application featuring content discovery, episode playback, watch history, search, and user authentication with a responsive Flutter interface.",
+    lang: "Dart",
+    link: "https://github.com/Gimerbone/Toonies",
+  },
+  {
+    name: "Mathify Lite",
+    desc: "Gamified math learning platform with courses, quizzes, achievements, streaks, and premium plans — Jakarta EE, JSP, MySQL.",
+    lang: "Java",
+    link: "https://github.com/Hapis-Supremacy/mathify-lite",
+  },
+];
+
+const stack = [
+  { group: "Languages", items: ["Go", "TypeScript", "Python", "Dart", "Java", "PHP", "C", "C++", "C#", "Kotlin", "Solidity", "R", "Pascal"] },
+  { group: "Frontend", items: ["React", "Next.js", "Tauri", "Flutter", "HTMX", "Tailwind", "Alpine", "Bootstrap"] },
+  { group: "Backend", items: ["Go", "Node Js", "Express", "Laravel", "Jakarta EE", "Prisma", "ORM", "REST APIs", "Websockets", "Graph QL"] },
+  { group: "Data & infra", items: ["PostgreSQL", "pgvector", "MySQL", "Firebase", "Cloudinary", "Google Cloud Platform", "Docker", "Kubernetes", "Github Actions"] },
+  { group: "ML / research", items: ["NumPy", "PyTorch", "sckit-learn", "Unsloth", "LoRA", "Bits and Bytes"] },
+  { group: "Data Science", items: ["Excel", "R Studio", "Python", "SQL"] },
+  { group: "Web3 / DApps", items: ["Solidity", "Hardhat", "Foundry", "ethers.js", "IPFS", "The Graph", "MetaMask SDK", "ERC-20 / ERC-721"] },
+  { group: "Game Development", items: ["C#", "Unity", "Python", "Plastic SCM"] },
+];
+
+const timeline = [
+  {
+    when: "2026 — Present",
+    role: "Research Assistant · Medical AI",
+    org: "Indo-CXR-VQA",
+    note: "Building the first Indonesian chest-X-ray VQA dataset and fine-tuning LLaVA-Med for low-resource medical question answering.",
+  },
+  {
+    when: "2026 — Present",
+    role: "Research Assistant · Taylor-Green Vortex",
+    org: "Modelling and Simulation Laboratory",
+    note: "Conducted research on Physics-Informed Neural Networks (PINNs) for Taylor–Green vortex fluid simulation, strengthening understanding of scientific modelling and numerical simulation.",
+  },
+  {
+    when: "2026 — Present",
+    role: "Freelance Full-stack Engineer",
+    org: "Client & team projects",
+    note: "Paid systems work in Go + React and Laravel — owning architecture, leading teams, and consulting with clients.",
+  },
+  {
+    when: "2024 — Present",
+    role: "B.S. Informatics",
+    org: "Telkom University",
+    note: "Focused on systems, software engineering, and applied AI research.",
+  },
+];
+
+const links = [
+  { kind: "GITHUB", label: "github.com/Gimerbone", url: "https://github.com/Gimerbone" },
+  { kind: "LINKEDIN", label: "in/gimerbone", url: "https://www.linkedin.com/in/gimerbone" },
+  { kind: "WHATSAPP", label: "+62 821 8203 1277", url: "https://wa.me/6282182031277" },
+  { kind: "INSTAGRAM", label: "@gimerbone", url: "https://www.instagram.com/gimerbone/" },
+];
+
+const researchSteps = [
+  { n: "01", title: "Built the dataset", desc: "Translated 16,537 medical QA pairs across 4,115 radiology images." },
+  { n: "02", title: "Glossary-aware translation pipeline", desc: "Google Cloud Translation, preserving medical terminology & structured annotations." },
+  { n: "03", title: "Fault-tolerant data processing", desc: "Batch translation, checkpoint recovery & GCS sync — protecting anatomical terms and bounding-box location tokens." },
+  { n: "04", title: "Fine-tuned LLaVA-Med with LoRA", desc: "Trained with Unsloth; evaluated on BLEU, ROUGE-L, Token F1, BERTScore & Exact Match — significant gains over baseline.", last: true },
+];
+
+const mono = "'JetBrains Mono',monospace";
+const serif = "'Spectral',serif";
+const sans = "'Hanken Grotesk',-apple-system,system-ui,sans-serif";
+const accent = "var(--accent,#BC5A38)";
 
 export default function Home() {
+  useEffect(() => {
+    AOS.init({
+      duration: 700,
+      easing: "ease-out",
+      once: true,
+      offset: 60,
+    });
+  }, []);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <div
+      data-portfolio-root
+      style={{
+        background: "#F2EBDE",
+        color: "#26201A",
+        fontFamily: sans,
+        lineHeight: 1.5,
+        WebkitFontSmoothing: "antialiased",
+        overflowX: "hidden",
+      }}
+    >
+      {/* NAV */}
+      <nav
+        style={{
+          position: "sticky",
+          top: 0,
+          zIndex: 50,
+          backdropFilter: "saturate(1.2) blur(10px)",
+          background: "rgba(242,235,222,0.82)",
+          borderBottom: "1px solid rgba(38,32,26,0.1)",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: 1180,
+            margin: "0 auto",
+            padding: "16px 40px",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 24,
+          }}
+        >
+          <a href="#top" style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "#26201A" }}>
+            <span
+              style={{
+                width: 26, height: 26, borderRadius: 7,
+                background: accent, display: "grid", placeItems: "center",
+                color: "#FBF7EF", fontFamily: mono, fontSize: 13, fontWeight: 500,
+              }}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              H
+            </span>
+            <span style={{ fontFamily: mono, fontSize: 13, letterSpacing: ".02em" }}>gimerbone</span>
+          </a>
+          <div style={{ display: "flex", alignItems: "center", gap: 30 }}>
+            <a href="#research" className="nav-link">Research</a>
+            <a href="#projects" className="nav-link">Work</a>
+            <a href="#stack" className="nav-link">Stack</a>
+            <a href="#experience" className="nav-link">Path</a>
+            <a href="#contact" className="nav-contact">Contact</a>
+          </div>
+        </div>
+      </nav>
+
+      {/* HERO */}
+      <header id="top" style={{ maxWidth: 1180, margin: "0 auto", padding: "78px 40px 70px" }}>
+        <div data-aos="fade-up">
+          <div style={{ display: "grid", gridTemplateColumns: "1.45fr 1fr", gap: 56, alignItems: "center" }}>
+            <div>
+              <div
+                style={{
+                  display: "inline-flex", alignItems: "center", gap: 9,
+                  padding: "6px 13px 6px 11px", border: "1px solid rgba(38,32,26,0.14)",
+                  borderRadius: 999, background: "rgba(251,247,239,0.6)", marginBottom: 26,
+                }}
+              >
+                <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#5a8a4a", animation: "pdpulse 2.4s ease-in-out infinite" }} />
+                <span style={{ fontFamily: mono, fontSize: 12, letterSpacing: ".04em", color: "#5d544a" }}>
+                  Open to AI research roles &amp; freelance
+                </span>
+              </div>
+              <p style={{ margin: "0 0 18px", fontFamily: mono, fontSize: 13, letterSpacing: ".16em", textTransform: "uppercase", color: accent }}>
+                Muhammad Hafizh — Informatics, Telkom University
+              </p>
+              <h1
+                style={{
+                  margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 62,
+                  lineHeight: 1.04, letterSpacing: "-0.015em", color: "#231d17",
+                }}
+              >
+                Engineering systems from the{" "}
+                <em style={{ fontStyle: "italic", color: accent }}>database</em>
+                {" "}to the{" "}
+                <em style={{ fontStyle: "italic", color: accent }}>model</em>.
+              </h1>
+              <p style={{ margin: "26px 0 0", fontSize: 18, lineHeight: 1.6, color: "#544b41", maxWidth: 520 }}>
+                Full-stack engineer and AI researcher with experience building CEX matching engines, P2P escrow systems, POS platforms, e-commerce applications, and medical vision-language AI.
+              </p>
+              <div style={{ display: "flex", gap: 14, marginTop: 34, flexWrap: "wrap" }}>
+                <a href="#projects" className="btn-primary">
+                  View work <span style={{ fontFamily: mono }}>→</span>
+                </a>
+                <a href="#research" className="btn-outline">AI research</a>
+              </div>
+            </div>
+
+            <div style={{ position: "relative" }}>
+              <div
+                style={{
+                  position: "relative",
+                  aspectRatio: "4/5", borderRadius: 16, border: "1px solid rgba(38,32,26,0.14)",
+                  overflow: "hidden", boxShadow: "0 22px 50px -28px rgba(38,32,26,0.4)",
+                }}
+              >
+                <Image
+                  src="/profile_image.jpg"
+                  alt="Muhammad Hafizh"
+                  fill
+                  priority
+                  sizes="(max-width: 900px) 100vw, 480px"
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
+              <div
+                style={{
+                  position: "absolute", bottom: -16, left: -16,
+                  background: "#26201A", color: "#FBF7EF", borderRadius: 13, padding: "14px 17px",
+                  boxShadow: "0 14px 34px -16px rgba(38,32,26,0.6)", animation: "pdfloat 6s ease-in-out infinite",
+                }}
+              >
+                <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".06em", color: "#c9b89a" }}>CURRENTLY</div>
+                <div style={{ fontSize: 14, fontWeight: 600, marginTop: 3 }}>CXR-VQA research</div>
+              </div>
+            </div>
+          </div>
+
+          {/* stat strip */}
+          <div
+            data-aos="fade-up"
+            data-aos-delay="80"
+            style={{
+              display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 0, marginTop: 64,
+              borderTop: "1px solid rgba(38,32,26,0.13)", borderBottom: "1px solid rgba(38,32,26,0.13)",
+            }}
+          >
+            {[
+              { value: "16.5K", label: "medical QA pairs translated", right: true },
+              { value: "3", label: "shipped product builds", right: true },
+              { value: "2", label: "research projects", right: true },
+              { value: "25", label: "projects on GitHub", right: false },
+            ].map((s, i) => (
+              <div
+                key={i}
+                style={{
+                  padding: i === 0 ? "22px 24px 22px 0" : i === 3 ? "22px 0 22px 24px" : "22px 24px",
+                  borderRight: s.right ? "1px solid rgba(38,32,26,0.1)" : undefined,
+                }}
+              >
+                <div style={{ fontFamily: serif, fontSize: 30, fontWeight: 500, color: "#231d17" }}>{s.value}</div>
+                <div style={{ fontSize: 13, color: "#6e6457", marginTop: 2 }}>{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </header>
+
+      {/* RESEARCH */}
+      <section id="research" style={{ background: "#211B15", color: "#EFE6D5", padding: "84px 0" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 40px" }}>
+          <div
+            data-aos="fade-up"
+            style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 20, flexWrap: "wrap", marginBottom: 44 }}
+          >
+            <div>
+              <p style={{ margin: "0 0 12px", fontFamily: mono, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase", color: accent }}>
+                // AI Research
+              </p>
+              <h2 style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 42, lineHeight: 1.08, letterSpacing: "-0.01em", color: "#F6EEDD" }}>
+                Building AI for places it doesn&apos;t<br />usually reach.
+              </h2>
+            </div>
+            <p style={{ margin: 0, maxWidth: 330, fontSize: 15, lineHeight: 1.65, color: "#b6ab97" }}>
+              From low-resource medical language to physics-informed simulation — research grounded in real applications.
+            </p>
+          </div>
+
+          {/* primary research card */}
+          <article
+            data-aos="fade-up"
+            style={{
+              background: "#2A231B", border: "1px solid rgba(239,230,213,0.1)", borderRadius: 18, padding: 38,
+              display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: 42,
+            }}
+          >
+            <div>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16, flexWrap: "wrap" }}>
+                <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".06em", color: "#211B15", background: accent, padding: "5px 11px", borderRadius: 999, fontWeight: 500 }}>
+                  FLAGSHIP
+                </span>
+                <span style={{ fontFamily: mono, fontSize: 12, color: "#9a8f7b" }}>paper in submission · conference</span>
+              </div>
+              <h3 style={{ margin: "0 0 6px", fontFamily: serif, fontWeight: 600, fontSize: 27, color: "#F6EEDD" }}>Indo-CXR-VQA</h3>
+              <p style={{ margin: "0 0 22px", fontSize: 15, color: "#b6ab97" }}>
+                The first Indonesian-language Chest X-ray Visual Question Answering dataset &amp; model.
+              </p>
+              <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column" }}>
+                {researchSteps.map((item) => (
+                  <li
+                    key={item.n}
+                    style={{
+                      display: "grid", gridTemplateColumns: "30px 1fr", gap: 14, padding: "16px 0",
+                      borderTop: "1px solid rgba(239,230,213,0.1)",
+                      ...(item.last ? { borderBottom: "1px solid rgba(239,230,213,0.1)" } : {}),
+                    }}
+                  >
+                    <span style={{ color: accent, fontFamily: mono, fontSize: 12, paddingTop: 2 }}>{item.n}</span>
+                    <div>
+                      <div style={{ fontSize: 15, fontWeight: 600, color: "#F6EEDD", marginBottom: 3 }}>{item.title}</div>
+                      <div style={{ fontSize: 14, lineHeight: 1.55, color: "#a99e8a" }}>{item.desc}</div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+              <div
+                style={{
+                  position: "relative",
+                  aspectRatio: "4/3", borderRadius: 12, overflow: "hidden",
+                  border: "1px solid rgba(239,230,213,0.08)", background: "#211B15",
+                }}
+              >
+                <Image
+                  src="/medical_vqa_translation_pipeline_generalized.png"
+                  alt="Medical VQA translation pipeline diagram"
+                  fill
+                  sizes="(max-width: 900px) 100vw, 440px"
+                  style={{ objectFit: "contain", padding: 10 }}
+                />
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+                <div style={{ background: "#211B15", borderRadius: 10, padding: "13px 14px" }}>
+                  <div style={{ fontFamily: serif, fontSize: 21, color: "#F6EEDD" }}>4,115</div>
+                  <div style={{ fontSize: 12, color: "#9a8f7b", marginTop: 1 }}>images</div>
+                </div>
+                <div style={{ background: "#211B15", borderRadius: 10, padding: "13px 14px" }}>
+                  <div style={{ fontFamily: serif, fontSize: 21, color: "#F6EEDD" }}>5</div>
+                  <div style={{ fontSize: 12, color: "#9a8f7b", marginTop: 1 }}>eval metrics</div>
+                </div>
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
+                {cxrTags.map((t) => (
+                  <span key={t} style={{ fontFamily: mono, fontSize: 11, color: "#c9b89a", border: "1px solid rgba(239,230,213,0.14)", padding: "4px 9px", borderRadius: 6 }}>
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+
+          {/* secondary research card */}
+          <article
+            data-aos="fade-up"
+            data-aos-delay="60"
+            style={{
+              marginTop: 18, background: "#2A231B", border: "1px solid rgba(239,230,213,0.1)", borderRadius: 18,
+              padding: "30px 38px", display: "flex", alignItems: "center", gap: 32, flexWrap: "wrap",
+            }}
+          >
+            <div style={{ flex: 1, minWidth: 280 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 10, flexWrap: "wrap" }}>
+                <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".06em", color: "#c9b89a", border: "1px solid rgba(239,230,213,0.18)", padding: "4px 10px", borderRadius: 999 }}>
+                  EXPLORATORY
+                </span>
+                <span style={{ fontFamily: mono, fontSize: 12, color: "#9a8f7b" }}>paper in progress</span>
+              </div>
+              <h3 style={{ margin: "0 0 6px", fontFamily: serif, fontWeight: 600, fontSize: 22, color: "#F6EEDD" }}>
+                PINNs for the Taylor–Green Vortex
+              </h3>
+              <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "#b6ab97" }}>
+                A physics-informed neural network reproducing the Taylor–Green vortex — a deep-dive to sharpen my modelling &amp; simulation foundations.
+              </p>
+            </div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 7, maxWidth: 230 }}>
+              {["PyTorch", "Physics-informed ML", "CFD"].map((t) => (
+                <span key={t} style={{ fontFamily: mono, fontSize: 11, color: "#c9b89a", border: "1px solid rgba(239,230,213,0.14)", padding: "4px 9px", borderRadius: 6 }}>
+                  {t}
+                </span>
+              ))}
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* FEATURED PROJECTS */}
+      <section id="projects" style={{ maxWidth: 1180, margin: "0 auto", padding: "88px 40px 30px" }}>
+        <div data-aos="fade-up" style={{ marginBottom: 46 }}>
+          <p style={{ margin: "0 0 12px", fontFamily: mono, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase", color: accent }}>
+            // Featured work
           </p>
+          <h2 style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 42, lineHeight: 1.08, letterSpacing: "-0.01em", color: "#231d17" }}>
+            Things I led, architected,<br />and shipped.
+          </h2>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+          {featured.map((p, i) => (
+            <article
+              key={p.tag}
+              data-aos="fade-up"
+              data-aos-delay={i * 60}
+              className="project-card"
+              style={{
+                background: "#FBF7EF", border: "1px solid rgba(38,32,26,0.1)", borderRadius: 18, overflow: "hidden",
+                display: "grid", gridTemplateColumns: "1.4fr 1fr",
+              }}
+            >
+              <div style={{ padding: "34px 36px" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 13, marginBottom: 16 }}>
+                  <span style={{ fontFamily: serif, fontSize: 18, color: accent }}>{p.tag}</span>
+                  <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".05em", color: "#7a7062", border: "1px solid rgba(38,32,26,0.16)", padding: "4px 10px", borderRadius: 999 }}>
+                    {p.status}
+                  </span>
+                </div>
+                <h3 style={{ margin: "0 0 6px", fontFamily: serif, fontWeight: 600, fontSize: 28, color: "#231d17" }}>{p.name}</h3>
+                <p style={{ margin: "0 0 16px", fontFamily: mono, fontSize: 12.5, color: accent }}>{p.role}</p>
+                <p style={{ margin: "0 0 22px", fontSize: 15, lineHeight: 1.62, color: "#544b41", maxWidth: 440 }}>{p.desc}</p>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
+                  {p.stack.map((s) => (
+                    <span key={s} style={{ fontFamily: mono, fontSize: 11.5, color: "#5d544a", background: "#F0E8D7", padding: "5px 10px", borderRadius: 6 }}>
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div
+                style={{
+                  position: "relative",
+                  background: "repeating-linear-gradient(135deg,#ece2cf,#ece2cf 11px,#f1e9d8 11px,#f1e9d8 22px)",
+                  borderLeft: "1px solid rgba(38,32,26,0.08)", display: "grid", placeItems: "center", minHeight: 230,
+                }}
+              >
+                <span style={{ fontFamily: mono, fontSize: 11, color: "#8a7f6e", background: "rgba(251,247,239,0.85)", padding: "7px 12px", borderRadius: 7 }}>
+                  [ {p.shot} ]
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* MORE PROJECTS */}
+      <section id="more" style={{ maxWidth: 1180, margin: "0 auto", padding: "60px 40px 30px" }}>
+        <div
+          data-aos="fade-up"
+          style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 16, marginBottom: 28, flexWrap: "wrap" }}
+        >
+          <h2 style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 28, color: "#231d17" }}>More from the workbench</h2>
+          <a href="https://github.com/Gimerbone" target="_blank" rel="noopener" style={{ textDecoration: "none", fontFamily: mono, fontSize: 13, color: accent }}>
+            github.com/Gimerbone →
           </a>
         </div>
-      </main>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 16 }}>
+          {more.map((r, i) => (
+            <a
+              key={r.name}
+              href={r.link}
+              target="_blank"
+              rel="noopener"
+              data-aos="fade-up"
+              data-aos-delay={i * 50}
+              className="repo-card"
+              style={{
+                textDecoration: "none", color: "inherit", background: "#FBF7EF",
+                border: "1px solid rgba(38,32,26,0.1)", borderRadius: 14, padding: "22px 24px",
+                display: "flex", flexDirection: "column", gap: 8,
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                <h3 style={{ margin: 0, fontFamily: serif, fontWeight: 600, fontSize: 18, color: "#231d17" }}>{r.name}</h3>
+                <span style={{ fontFamily: mono, fontSize: 11, color: "#211B15", background: "#F0E8D7", padding: "3px 9px", borderRadius: 6 }}>
+                  {r.lang}
+                </span>
+              </div>
+              <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55, color: "#6e6457" }}>{r.desc}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* STACK */}
+      <section id="stack" style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 40px 30px" }}>
+        <div data-aos="fade-up" style={{ marginBottom: 36 }}>
+          <p style={{ margin: "0 0 12px", fontFamily: mono, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase", color: accent }}>
+            // Toolkit
+          </p>
+          <h2 style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 42, lineHeight: 1.08, color: "#231d17" }}>Stack I reach for</h2>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(2,1fr)", gap: 0, borderTop: "1px solid rgba(38,32,26,0.13)" }}>
+          {stack.map((g, i) => (
+            <div
+              key={g.group}
+              data-aos="fade-up"
+              data-aos-delay={i * 50}
+              style={{
+                padding: "24px 26px 24px 0", borderBottom: "1px solid rgba(38,32,26,0.1)",
+                display: "grid", gridTemplateColumns: "140px 1fr", gap: 18, alignItems: "start",
+              }}
+            >
+              <div style={{ fontFamily: mono, fontSize: 12, letterSpacing: ".04em", color: accent, paddingTop: 6 }}>{g.group}</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                {g.items.map((it) => (
+                  <span
+                    key={it}
+                    className="stack-pill"
+                    style={{
+                      display: "inline-flex", alignItems: "center", gap: 8, fontSize: 14, fontWeight: 500,
+                      color: "#3e362d", background: "#FBF7EF", border: "1px solid rgba(38,32,26,0.12)",
+                      padding: "7px 14px 7px 11px", borderRadius: 999,
+                    }}
+                  >
+                    <span style={{ width: 6, height: 6, borderRadius: "50%", background: accent, flexShrink: 0 }} />
+                    {it}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* TIMELINE */}
+      <section id="experience" style={{ maxWidth: 1180, margin: "0 auto", padding: "64px 40px 40px" }}>
+        <div data-aos="fade-up" style={{ marginBottom: 44 }}>
+          <p style={{ margin: "0 0 12px", fontFamily: mono, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase", color: accent }}>
+            // The path
+          </p>
+          <h2 style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 42, lineHeight: 1.08, color: "#231d17" }}>
+            Where I&apos;ve been
+          </h2>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          {timeline.map((e, i) => (
+            <div
+              key={i}
+              data-aos="fade-up"
+              data-aos-delay={i * 60}
+              style={{
+                display: "grid", gridTemplateColumns: "200px 1fr", gap: 30, padding: "26px 0",
+                borderTop: "1px solid rgba(38,32,26,0.13)",
+              }}
+            >
+              <div style={{ fontFamily: mono, fontSize: 13, color: "#7a7062", paddingTop: 3 }}>{e.when}</div>
+              <div style={{ display: "flex", gap: 18 }}>
+                <span style={{ width: 11, height: 11, borderRadius: "50%", background: accent, marginTop: 6, flexShrink: 0 }} />
+                <div>
+                  <h3 style={{ margin: 0, fontFamily: serif, fontWeight: 600, fontSize: 21, color: "#231d17" }}>{e.role}</h3>
+                  <p style={{ margin: "3px 0 8px", fontSize: 14, fontWeight: 600, color: accent }}>{e.org}</p>
+                  <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "#544b41", maxWidth: 600 }}>{e.note}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CONTACT / FOOTER */}
+      <footer id="contact" style={{ background: "#211B15", color: "#EFE6D5", marginTop: 50, padding: "80px 0 40px" }}>
+        <div style={{ maxWidth: 1180, margin: "0 auto", padding: "0 40px" }}>
+          <div
+            data-aos="fade-up"
+            style={{
+              display: "grid", gridTemplateColumns: "1.3fr 1fr", gap: 48, alignItems: "end",
+              paddingBottom: 54, borderBottom: "1px solid rgba(239,230,213,0.12)",
+            }}
+          >
+            <div>
+              <p style={{ margin: "0 0 16px", fontFamily: mono, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase", color: accent }}>
+                // Let&apos;s talk
+              </p>
+              <h2 style={{ margin: 0, fontFamily: serif, fontWeight: 500, fontSize: 50, lineHeight: 1.05, letterSpacing: "-0.015em", color: "#F6EEDD" }}>
+                Have a project, role, or research idea?
+              </h2>
+              <a
+                href="mailto:gimerbone@gmail.com"
+                className="contact-email-btn"
+                style={{
+                  display: "inline-flex", alignItems: "center", gap: 11, marginTop: 30,
+                  textDecoration: "none", background: accent, color: "#F6EEDD",
+                  fontSize: 16, fontWeight: 600, padding: "14px 26px", borderRadius: 999,
+                }}
+              >
+                gimerbone@gmail.com <span style={{ fontFamily: mono }}>→</span>
+              </a>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="80" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+              {links.map((l) => (
+                <a
+                  key={l.kind}
+                  href={l.url}
+                  target="_blank"
+                  rel="noopener"
+                  className="social-link"
+                  style={{
+                    textDecoration: "none", display: "flex", alignItems: "center", justifyContent: "space-between",
+                    gap: 16, padding: "15px 4px", borderBottom: "1px solid rgba(239,230,213,0.1)", color: "#d8cebb",
+                  }}
+                >
+                  <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".06em", color: "#9a8f7b" }}>{l.kind}</span>
+                  <span style={{ fontSize: 15, fontWeight: 600 }}>{l.label}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 20, paddingTop: 28, flexWrap: "wrap" }}>
+            <span style={{ fontFamily: mono, fontSize: 12, color: "#9a8f7b" }}>Muhammad Hafizh · Bandung, Indonesia</span>
+            <span style={{ fontFamily: mono, fontSize: 12, color: "#9a8f7b" }}>
+              © 2026 · built from scratch
+              <span style={{ animation: "pdblink 1.1s step-end infinite", color: accent }}>_</span>
+            </span>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
