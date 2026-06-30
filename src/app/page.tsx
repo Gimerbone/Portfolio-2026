@@ -95,10 +95,22 @@ const more = [
     link: "https://github.com/Hapis-Supremacy/363-backend",
   },
   {
-    name: "Drexa Backend",
-    desc: "Go backend powering the Drexa crypto exchange — matching engine, P2P trading, and real-time WebSocket feeds.",
+    name: "SocketProxy",
+    desc: "From-scratch Python socket stack: HTTP web server, caching proxy, and UDP QoS client - no frameworks, stdlib only.",
+    lang: "Python",
+    link: "https://github.com/Gimerbone/SocketProxy",
+  },
+  {
+    name: "NFT Trading Simulator",
+    desc: "CLI trading simulation game with fluctuating NFT prices and a fresh randomised market on every run.",
     lang: "Go",
-    link: "https://github.com/Hapis-Supremacy/drexa-backend",
+    link: "https://github.com/Gimerbone/NFT-Trading-Simulator",
+  },
+  {
+    name: "Sakulawargi Development",
+    desc: "Custom Minecraft survival multiplayer server with Velocity proxy, auth/login system, economy, and quality-of-life plugins.",
+    lang: "Java",
+    link: "https://github.com/Gimerbone/Sakulawargi-Development",
   },
   {
     name: "DDSEAL Information Center",
