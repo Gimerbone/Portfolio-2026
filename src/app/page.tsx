@@ -50,14 +50,14 @@ const featured: Project[] = [
   {
     tag: "03",
     name: "Mathify",
-    status: "Closed Source · Ongoing",
+    status: "OSS · Math Course Platform",
     role: "Project manager + backend",
     desc: "An online math-course platform. Led the team as PM, and built Auth, RBAC, and the admin user-management panel — deletion, disabling, and revoking premium access.",
     stack: ["Spring Boot", "Next Js", "Tailwind", "PostgreSQL", "Cloudinary", "Midtrans"],
     shot: "course + admin panel",
     image: "/mathify.png",
     live: "",
-    source: "",
+    source: "https://github.com/Hapis-Supremacy/mathify-frontend",
   },
   {
     tag: "04",
@@ -77,7 +77,7 @@ const featured: Project[] = [
     shot: "dashboard panel and transaction",
     image: "/keel.png",
     live: "",
-    source: "",
+    source: "https://github.com/Gimerbone/Keel",
   },
 ];
 
