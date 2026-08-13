@@ -116,6 +116,31 @@ body { margin: 0; }
   pointer-events: none;
 }
 
+/* ─── Same buttons, dark-card variant (Hugging Face / Paper on research cards) ─── */
+.research-link-primary,
+.research-link-outline {
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.research-link-primary { background: var(--accent, #BC5A38); color: #211B15; }
+.research-link-primary:hover { background: #F6EEDD; }
+.research-link-outline { border: 1px solid rgba(239,230,213,0.18); color: #EFE6D5; }
+.research-link-outline:hover { border-color: var(--accent, #BC5A38); color: var(--accent, #BC5A38); }
+/* Empty huggingface/paper field → render the button greyed out and non-clickable */
+.research-link-primary.is-disabled,
+.research-link-outline.is-disabled {
+  opacity: .42;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 .project-card { transition: border-color .2s ease, box-shadow .2s ease; }
 .project-card:hover {
   border-color: rgba(188, 90, 56, 0.5) !important;
@@ -236,15 +261,15 @@ body { margin: 0; }
   .research-card-side { display: flex !important; order: 1; }
   .research-card-main { order: 2; }
   .research-flagship-title { font-size: 23px !important; }
-  .research-card-sec { padding: 24px 20px !important; gap: 18px !important; }
 
   /* Featured projects — flip so the screenshot sits on top, text below */
   .project-card { grid-template-columns: 1fr !important; }
   .project-content { padding: 22px 20px !important; order: 2; }
   .project-title { font-size: 22px !important; }
-  /* Hide the decorative placeholder panel on mobile, but keep real screenshots */
-  .project-shot { display: none !important; }
-  .project-shot.has-image {
+  /* Hide the decorative placeholder panel on mobile, but keep real screenshots
+     (scoped to .project-card so it doesn't affect the research cards' ProjectImage) */
+  .project-card .project-shot { display: none !important; }
+  .project-card .project-shot.has-image {
     order: 1;
     display: flex !important;
     flex-direction: column !important;

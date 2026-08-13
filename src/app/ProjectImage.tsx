@@ -8,6 +8,9 @@ interface Props {
   alt: string;
   shot: string;
   name: string;
+  // "panel" (default): fills the height of its grid row, edge-to-edge — used by featured project cards.
+  // "card": fixed 4:3 aspect ratio, rounded, contain-fit — used by research cards.
+  variant?: "panel" | "card";
 }
 
 function ExpandHintIcon() {
@@ -39,9 +42,10 @@ function ChromeBar({ lightbox = false }: { lightbox?: boolean }) {
   );
 }
 
-export default function ProjectImage({ src, alt, shot, name }: Props) {
+export default function ProjectImage({ src, alt, shot, name, variant = "panel" }: Props) {
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState(false);
+  const isCard = variant === "card";
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -63,11 +67,12 @@ export default function ProjectImage({ src, alt, shot, name }: Props) {
         className={`project-shot${src ? " has-image" : ""}`}
         style={{
           position: "relative",
-          background: "#1A140F",
-          borderLeft: "1px solid rgba(38,32,26,0.08)",
+          background: isCard ? "#211B15" : "#1A140F",
           display: "flex",
           flexDirection: "column",
-          minHeight: 230,
+          ...(isCard
+            ? { aspectRatio: "4/3", borderRadius: 12, overflow: "hidden", border: "1px solid rgba(239,230,213,0.08)" }
+            : { borderLeft: "1px solid rgba(38,32,26,0.08)", minHeight: 230 }),
         }}
       >
         <ChromeBar />
@@ -87,8 +92,12 @@ export default function ProjectImage({ src, alt, shot, name }: Props) {
               src={src}
               alt={alt}
               fill
-              sizes="(max-width: 768px) 100vw, 460px"
-              style={{ objectFit: "cover", objectPosition: "top center" }}
+              sizes={isCard ? "(max-width: 900px) 100vw, 440px" : "(max-width: 768px) 100vw, 460px"}
+              style={
+                isCard
+                  ? { objectFit: "contain", padding: 10 }
+                  : { objectFit: "cover", objectPosition: "top center" }
+              }
             />
 
             {/* bottom fade */}

@@ -188,11 +188,57 @@ const links = [
   { kind: "INSTAGRAM", label: "@gimerbone", url: "https://www.instagram.com/gimerbone/" },
 ];
 
-const researchSteps = [
-  { n: "01", title: "Built the dataset", desc: "Translated 16,537 medical QA pairs across 4,115 radiology images." },
-  { n: "02", title: "Glossary-aware translation pipeline", desc: "Google Cloud Translation, preserving medical terminology & structured annotations." },
-  { n: "03", title: "Fault-tolerant data processing", desc: "Batch translation, checkpoint recovery & GCS sync — protecting anatomical terms and bounding-box location tokens." },
-  { n: "04", title: "Fine-tuned LLaVA-Med with LoRA", desc: "Trained with Unsloth; evaluated on BLEU, ROUGE-L, Token F1, BERTScore & Exact Match — significant gains over baseline.", last: true },
+type ResearchProject = {
+  badge: string;
+  badgeSolid: boolean; // true = filled pill (flagship), false = outlined pill (exploratory)
+  meta: string;
+  title: string;
+  desc: string;
+  image: string;
+  imageAlt: string;
+  tags: string[];
+  // "view my work" fields — fill any that apply (leave "" to render the button disabled):
+  huggingface?: string;
+  paper?: string;
+  steps?: { n: string; title: string; desc: string; last?: boolean }[];
+  stats?: { value: string; label: string }[];
+};
+
+const research: ResearchProject[] = [
+  {
+    badge: "FLAGSHIP",
+    badgeSolid: true,
+    meta: "paper in submission · iBioMed Conference 2026",
+    title: "Indo-CXR-VQA",
+    desc: "Indonesian-language Chest X-ray Visual Question Answering dataset & model.",
+    image: "/Indo-CXR-VQA-Pipeline.jpeg",
+    imageAlt: "Medical VQA translation pipeline diagram",
+    tags: cxrTags,
+    huggingface: "https://huggingface.co/datasets/Softcase/Indo-CXR-VQA",
+    paper: "",
+    steps: [
+      { n: "01", title: "Built the dataset", desc: "Translated 16,537 medical QA pairs across 4,115 radiology images." },
+      { n: "02", title: "Glossary-aware translation pipeline", desc: "Google Cloud Translation, preserving medical terminology & structured annotations." },
+      { n: "03", title: "Fault-tolerant data processing", desc: "Batch translation, checkpoint recovery & GCS sync — protecting anatomical terms and bounding-box location tokens." },
+      { n: "04", title: "Fine-tuned LLaVA-Med with LoRA", desc: "Trained with Unsloth; evaluated on BLEU, ROUGE-L, Token F1, BERTScore & Exact Match — significant gains over baseline.", last: true },
+    ],
+    stats: [
+      { value: "4,115", label: "images" },
+      { value: "5", label: "eval metrics" },
+    ],
+  },
+  {
+    badge: "EXPLORATORY",
+    badgeSolid: false,
+    meta: "paper in progress",
+    title: "PINNs for the Taylor–Green Vortex",
+    desc: "A physics-informed neural network reproducing the Taylor–Green vortex. A deep-dive to sharpen my modelling & simulation foundations.",
+    image: "/PINN_Result.png",
+    imageAlt: "PINN simulation result for the Taylor-Green vortex",
+    tags: ["PyTorch", "PINN", "CFD", "PDE Solving", "Physics Skill"],
+    huggingface: "https://huggingface.co/Softcase/PINN-Taylor-Green-Vortex",
+    paper: "",
+  },
 ];
 
 const mono = "'JetBrains Mono',monospace";
@@ -227,18 +273,44 @@ function ArrowUpRight() {
   );
 }
 
+function HuggingFaceIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="9" cy="10.2" r="0.75" fill="currentColor" stroke="none" />
+      <circle cx="15" cy="10.2" r="0.75" fill="currentColor" stroke="none" />
+      <path d="M8.5 14c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2" />
+    </svg>
+  );
+}
+
+function PaperIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7 3h7l5 5v13H7z" />
+      <path d="M14 3v5h5" />
+      <line x1="9.5" y1="12" x2="14.5" y2="12" />
+      <line x1="9.5" y1="15.5" x2="14.5" y2="15.5" />
+      <line x1="9.5" y1="9" x2="11.5" y2="9" />
+    </svg>
+  );
+}
+
 function ProjectLink({
   href,
   label,
   icon,
   variant,
+  theme = "light",
 }: {
   href?: string;
   label: string;
   icon: React.ReactNode;
   variant: "primary" | "outline";
+  theme?: "light" | "dark";
 }) {
-  const cls = variant === "primary" ? "project-link-primary" : "project-link-outline";
+  const prefix = theme === "dark" ? "research-link" : "project-link";
+  const cls = variant === "primary" ? `${prefix}-primary` : `${prefix}-outline`;
   if (!href) {
     return (
       <span className={`${cls} is-disabled`} aria-disabled="true">
@@ -439,110 +511,86 @@ export default function Home() {
             </p>
           </div>
 
-          {/* primary research card */}
-          <article
-            className="research-card reveal"
-            style={{
-              background: "#2A231B", border: "1px solid rgba(239,230,213,0.1)", borderRadius: 18, padding: 38,
-              display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: 42,
-            }}
-          >
-            <div className="research-card-main">
-              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16, flexWrap: "wrap" }}>
-                <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".06em", color: "#211B15", background: accent, padding: "5px 11px", borderRadius: 999, fontWeight: 500 }}>
-                  FLAGSHIP
-                </span>
-                <span style={{ fontFamily: mono, fontSize: 12, color: "#9a8f7b" }}>paper in submission · conference</span>
-              </div>
-              <h3 className="research-flagship-title" style={{ margin: "0 0 6px", fontFamily: serif, fontWeight: 600, fontSize: 27, color: "#F6EEDD" }}>Indo-CXR-VQA</h3>
-              <p style={{ margin: "0 0 22px", fontSize: 15, color: "#b6ab97" }}>
-                The first Indonesian-language Chest X-ray Visual Question Answering dataset &amp; model.
-              </p>
-              <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column" }}>
-                {researchSteps.map((item) => (
-                  <li
-                    key={item.n}
-                    style={{
-                      display: "grid", gridTemplateColumns: "30px 1fr", gap: 14, padding: "16px 0",
-                      borderTop: "1px solid rgba(239,230,213,0.1)",
-                      ...(item.last ? { borderBottom: "1px solid rgba(239,230,213,0.1)" } : {}),
-                    }}
-                  >
-                    <span style={{ color: accent, fontFamily: mono, fontSize: 12, paddingTop: 2 }}>{item.n}</span>
-                    <div>
-                      <div style={{ fontSize: 15, fontWeight: 600, color: "#F6EEDD", marginBottom: 3 }}>{item.title}</div>
-                      <div style={{ fontSize: 14, lineHeight: 1.55, color: "#a99e8a" }}>{item.desc}</div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="research-card-side" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-              <div
-                style={{
-                  position: "relative",
-                  aspectRatio: "4/3", borderRadius: 12, overflow: "hidden",
-                  border: "1px solid rgba(239,230,213,0.08)", background: "#211B15",
-                }}
-              >
-                <Image
-                  src="/medical_vqa_translation_pipeline_generalized.png"
-                  alt="Medical VQA translation pipeline diagram"
-                  fill
-                  sizes="(max-width: 900px) 100vw, 440px"
-                  style={{ objectFit: "contain", padding: 10 }}
-                />
-              </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
-                <div style={{ background: "#211B15", borderRadius: 10, padding: "13px 14px" }}>
-                  <div style={{ fontFamily: serif, fontSize: 21, color: "#F6EEDD" }}>4,115</div>
-                  <div style={{ fontSize: 12, color: "#9a8f7b", marginTop: 1 }}>images</div>
+          {research.map((r) => (
+            <article
+              key={r.title}
+              className="research-card reveal"
+              style={{
+                background: "#2A231B", border: "1px solid rgba(239,230,213,0.1)", borderRadius: 18,
+                padding: r.steps ? 38 : "30px 38px",
+                display: "grid", gridTemplateColumns: "1.5fr 1fr", gap: r.steps ? 42 : 32,
+                marginTop: r.steps ? 0 : 18,
+              }}
+            >
+              <div className="research-card-main">
+                <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: r.steps ? 16 : 10, flexWrap: "wrap" }}>
+                  {r.badgeSolid ? (
+                    <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".06em", color: "#211B15", background: accent, padding: "5px 11px", borderRadius: 999, fontWeight: 500 }}>
+                      {r.badge}
+                    </span>
+                  ) : (
+                    <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".06em", color: "#c9b89a", border: "1px solid rgba(239,230,213,0.18)", padding: "4px 10px", borderRadius: 999 }}>
+                      {r.badge}
+                    </span>
+                  )}
+                  <span style={{ fontFamily: mono, fontSize: 12, color: "#9a8f7b" }}>{r.meta}</span>
                 </div>
-                <div style={{ background: "#211B15", borderRadius: 10, padding: "13px 14px" }}>
-                  <div style={{ fontFamily: serif, fontSize: 21, color: "#F6EEDD" }}>5</div>
-                  <div style={{ fontSize: 12, color: "#9a8f7b", marginTop: 1 }}>eval metrics</div>
+                <h3
+                  className={r.steps ? "research-flagship-title" : undefined}
+                  style={{ margin: "0 0 6px", fontFamily: serif, fontWeight: 600, fontSize: r.steps ? 27 : 22, color: "#F6EEDD" }}
+                >
+                  {r.title}
+                </h3>
+                <p style={{ margin: r.steps ? "0 0 22px" : "0 0 20px", fontSize: r.steps ? 15 : 14.5, lineHeight: 1.6, color: "#b6ab97" }}>
+                  {r.desc}
+                </p>
+                {r.steps && (
+                  <ul style={{ margin: "0 0 22px", padding: 0, listStyle: "none", display: "flex", flexDirection: "column" }}>
+                    {r.steps.map((item) => (
+                      <li
+                        key={item.n}
+                        style={{
+                          display: "grid", gridTemplateColumns: "30px 1fr", gap: 14, padding: "16px 0",
+                          borderTop: "1px solid rgba(239,230,213,0.1)",
+                          ...(item.last ? { borderBottom: "1px solid rgba(239,230,213,0.1)" } : {}),
+                        }}
+                      >
+                        <span style={{ color: accent, fontFamily: mono, fontSize: 12, paddingTop: 2 }}>{item.n}</span>
+                        <div>
+                          <div style={{ fontSize: 15, fontWeight: 600, color: "#F6EEDD", marginBottom: 3 }}>{item.title}</div>
+                          <div style={{ fontSize: 14, lineHeight: 1.55, color: "#a99e8a" }}>{item.desc}</div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
+                  {r.tags.map((t) => (
+                    <span key={t} style={{ fontFamily: mono, fontSize: 11, color: "#c9b89a", border: "1px solid rgba(239,230,213,0.14)", padding: "4px 9px", borderRadius: 6 }}>
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 20 }}>
+                  <ProjectLink href={r.huggingface} label="Hugging Face" icon={<HuggingFaceIcon />} variant="primary" theme="dark" />
+                  <ProjectLink href={r.paper} label="Paper" icon={<PaperIcon />} variant="outline" theme="dark" />
                 </div>
               </div>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 7 }}>
-                {cxrTags.map((t) => (
-                  <span key={t} style={{ fontFamily: mono, fontSize: 11, color: "#c9b89a", border: "1px solid rgba(239,230,213,0.14)", padding: "4px 9px", borderRadius: 6 }}>
-                    {t}
-                  </span>
-                ))}
+              <div className="research-card-side" style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+                <ProjectImage src={r.image} alt={r.imageAlt} shot={r.title} name={r.title} variant="card" />
+                {r.stats && (
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+                    {r.stats.map((s) => (
+                      <div key={s.label} style={{ background: "#211B15", borderRadius: 10, padding: "13px 14px" }}>
+                        <div style={{ fontFamily: serif, fontSize: 21, color: "#F6EEDD" }}>{s.value}</div>
+                        <div style={{ fontSize: 12, color: "#9a8f7b", marginTop: 1 }}>{s.label}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
-            </div>
-          </article>
-
-          {/* secondary research card */}
-          <article
-            className="reveal research-card-sec"
-            style={{
-              marginTop: 18, background: "#2A231B", border: "1px solid rgba(239,230,213,0.1)", borderRadius: 18,
-              padding: "30px 38px", display: "flex", alignItems: "center", gap: 32, flexWrap: "wrap",
-            }}
-          >
-            <div style={{ flex: 1, minWidth: 280 }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 10, flexWrap: "wrap" }}>
-                <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".06em", color: "#c9b89a", border: "1px solid rgba(239,230,213,0.18)", padding: "4px 10px", borderRadius: 999 }}>
-                  EXPLORATORY
-                </span>
-                <span style={{ fontFamily: mono, fontSize: 12, color: "#9a8f7b" }}>paper in progress</span>
-              </div>
-              <h3 style={{ margin: "0 0 6px", fontFamily: serif, fontWeight: 600, fontSize: 22, color: "#F6EEDD" }}>
-                PINNs for the Taylor–Green Vortex
-              </h3>
-              <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: "#b6ab97" }}>
-                A physics-informed neural network reproducing the Taylor–Green vortex — a deep-dive to sharpen my modelling &amp; simulation foundations.
-              </p>
-            </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 7, maxWidth: 230 }}>
-              {["PyTorch", "PINN", "CFD", "PDE Solving", "Physics Skill"].map((t) => (
-                <span key={t} style={{ fontFamily: mono, fontSize: 11, color: "#c9b89a", border: "1px solid rgba(239,230,213,0.14)", padding: "4px 9px", borderRadius: 6 }}>
-                  {t}
-                </span>
-              ))}
-            </div>
-          </article>
+            </article>
+          ))}
         </div>
       </section>
 
